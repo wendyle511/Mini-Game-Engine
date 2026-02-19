@@ -1,0 +1,130 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' --- Enumerations ---
+enum Team {
+    PLAYERS
+    NPCS
+}
+
+enum JobType {
+    WARRIOR
+    ARCHER
+}
+
+enum CreatureType {
+    ORC
+    CENTAUR
+}
+
+enum GameState {
+    ONGOING
+    PLAYER_WIN
+    NPC_WIN
+}
+
+' --- Classes ---
+
+abstract class Character {
+    - name : string
+    - health : uint
+    - attack : uint
+    - speed : uint
+    - turnsCounter : uint
+    --
+    + Character(name, health, attack, speed)
+    + {abstract} ~Character()
+    + getName() : string
+    + getHealth() : uint
+    + getAttack() : uint
+    + getSpeed() : uint
+    + getTurnsCounter() : uint
+    + isAlive() : bool
+    + virtual describe() : void
+    + {abstract} getTeam() : Team
+    # setHealth(uint)
+    # setAttack(uint)
+    # setSpeed(uint)
+    # setTurnsCounter(uint)
+    # {abstract} calculateDamage() : uint
+    # {abstract} calculateSpeed() : uint
+    # {abstract} takeDamage(uint) : void
+}
+
+class Job {
+    - jobType : JobType
+    --
+    + Job(...)
+    + getJobType() : JobType
+    # calculateDamage() : uint
+}
+
+class Creature {
+    - creatureType : CreatureType
+    --
+    + Creature(...)
+    + getCreatureType() : CreatureType
+    # calculateSpeed() : uint
+}
+
+class Player {
+    - team : Team
+    --
+    + Player(...)
+    + getTeam() : Team
+    + describe() : void
+    # takeDamage(uint) : void
+}
+
+class NPC {
+    - team : Team
+    - originalHealth : uint
+    - inRage : bool
+    --
+    + NPC(...)
+    + describe() : void
+    + isInRage() : bool
+    + getTeam() : Team
+    # takeDamage(uint) : void
+    # calculateDamage() : uint
+    # calculateSpeed() : uint
+}
+
+class Node {
+    + character : Character*
+    + pos : int
+    + prev : Node*
+    + next : Node*
+    --
+    + Node()
+}
+
+class GameEngine {
+    - head : Node*
+    - tail : Node*
+    - size : size_t
+    --
+    + inqueue(Character*, int)
+    + findTarget(Team) : Node*
+    + deleteNode(Node*)
+    + popFront() : Node*
+    + combat(Node*, Node*)
+    + display() : GameState
+    + update()
+    + run()
+}
+
+' --- Relationships ---
+
+Character <|-- NPC
+Character <|--  Job : virtual
+Character <|--  Creature : virtual
+
+Job <|-- Player
+Creature <|-- Player
+
+GameEngine "1" *-- "0..*" Node : contains
+Node "1" o-- "1" Character : references
+Character <.. GameEngine : friend
+
+@enduml
