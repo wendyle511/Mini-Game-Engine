@@ -29,3 +29,7 @@ unsigned int Character::getHealth() const {
 unsigned int Character::getAttack() const {
     return this->attack;
 }
+
+unsigned int Character::getSpeed() const {
+    return this->speed;
+}
