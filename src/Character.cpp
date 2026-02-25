@@ -7,6 +7,13 @@ unsigned int normalizeValue(unsigned int value) {
     if (value > static_cast<unsigned int>(INT_MAX)) {
         return 0;
     }
-    return value
+    return value;
 }
 }
+
+Character::Character(std::string name, unsigned int health, unsigned int attack, unsigned int speed)
+    : name(name.empty() ? "UNNAMED" : name),
+      health(normalizeValue(health)),
+      attack(normalizeValue(attack)),
+      speed(normalizeValue(speed)),
+      turnsCounter(0) {}
