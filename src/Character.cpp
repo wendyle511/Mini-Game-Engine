@@ -17,3 +17,7 @@ Character::Character(std::string name, unsigned int health, unsigned int attack,
       attack(normalizeValue(attack)),
       speed(normalizeValue(speed)),
       turnsCounter(0) {}
+
+const std::string& Character::getName() const {
+    return this->name;
+}
