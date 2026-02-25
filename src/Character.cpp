@@ -33,3 +33,7 @@ unsigned int Character::getAttack() const {
 unsigned int Character::getSpeed() const {
     return this->speed;
 }
+
+unsigned int Character::getTurnsCounter() const {
+    return this->turnsCounter;
+}
