@@ -21,3 +21,7 @@ Character::Character(std::string name, unsigned int health, unsigned int attack,
 const std::string& Character::getName() const {
     return this->name;
 }
+
+unsigned int Character::getHealth() const {
+    return this->health;
+}
