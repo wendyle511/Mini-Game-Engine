@@ -37,3 +37,7 @@ unsigned int Character::getSpeed() const {
 unsigned int Character::getTurnsCounter() const {
     return this->turnsCounter;
 }
+
+bool Character::isAlive() const {
+    return this->health > 0;
+}
