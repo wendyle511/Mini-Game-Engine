@@ -9,3 +9,7 @@ Player::Player(std::string name, unsigned int health, unsigned int attack, unsig
       team(Team::PLAYERS) {
     describe();
 }
+
+Team Player::getTeam() const {
+    return this->team;
+}
