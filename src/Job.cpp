@@ -13,3 +13,7 @@ Job::Job(std::string name, unsigned int health, unsigned int attack, unsigned in
         }
     }
 }
+
+JobType Job::getJobType() const {
+    return this->jobType;
+}
