@@ -17,3 +17,13 @@ Creature::Creature(std::string name, unsigned int health, unsigned int attack, u
 CreatureType Creature::getCreatureType() const {
     return this->creatureType;
 }
+
+unsigned int Creature::calculateSpeed() const {
+    if (this->creatureType == CreatureType::CENTAUR && getTurnsCounter() > 0 && getTurnsCounter() % 2U == 1U) {
+        if (getSpeed() > std::numeric_limits<unsigned int>::max() / 2U) {
+            return std::numeric_limits<unsigned int>::max();
+        }
+        return getSpeed() * 2U;
+    }
+    return getSpeed();
+}
