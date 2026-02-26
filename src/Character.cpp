@@ -61,3 +61,7 @@ void Character::setAttack(unsigned int attack) {
 void Character::setSpeed(unsigned int speed) {
     this->speed = normalizeValue(speed);
 }
+
+void Character::setTurnsCounter(unsigned int turnsCounter) {
+    this->turnsCounter = normalizeValue(turnsCounter);
+}
