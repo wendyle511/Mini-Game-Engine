@@ -13,3 +13,7 @@ Creature::Creature(std::string name, unsigned int health, unsigned int attack, u
         }
     }
 }
+
+CreatureType Creature::getCreatureType() const {
+    return this->creatureType;
+}
