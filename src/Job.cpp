@@ -17,3 +17,13 @@ Job::Job(std::string name, unsigned int health, unsigned int attack, unsigned in
 JobType Job::getJobType() const {
     return this->jobType;
 }
+
+unsigned int Job::calculateDamage() const {
+    if (this->jobType == JobType::ARCHER && getTurnsCounter() > 0 && getTurnsCounter() % 3U == 0U) {
+        if (getAttack() > std::numeric_limits<unsigned int>::max() / 4U) {
+            return std::numeric_limits<unsigned int>::max();
+        }
+        return getAttack() * 4U;
+    }
+    return getAttack();
+}
