@@ -52,3 +52,8 @@ void Character::describe() const {
 void Character::setHealth(unsigned int health) {
     this->health = normalizeValue(health);
 }
+
+
+void Character::setAttack(unsigned int attack) {
+    this->attack = normalizeValue(attack);
+}
