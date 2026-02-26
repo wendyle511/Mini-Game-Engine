@@ -1,1 +1,15 @@
 #include "Job.hpp"
+
+#include <limits>
+
+Job::Job(std::string name, unsigned int health, unsigned int attack, unsigned int speed, JobType jobType)
+    : Character(name, health, attack, speed),
+      jobType(jobType) {
+    if (this->jobType == JobType::WARRIOR) {
+        if (getAttack() > std::numeric_limits<unsigned int>::max() / 2U) {
+            setAttack(std::numeric_limits<unsigned int>::max());
+        } else {
+            setAttack(getAttack() * 2U);
+        }
+    }
+}
