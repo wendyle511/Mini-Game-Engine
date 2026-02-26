@@ -57,3 +57,7 @@ void Character::setHealth(unsigned int health) {
 void Character::setAttack(unsigned int attack) {
     this->attack = normalizeValue(attack);
 }
+
+void Character::setSpeed(unsigned int speed) {
+    this->speed = normalizeValue(speed);
+}
