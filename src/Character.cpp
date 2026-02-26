@@ -48,3 +48,7 @@ void Character::describe() const {
               << " Base Attack: " << this->attack
               << " Base Speed: " << this->speed << std::endl;
 }
+
+void Character::setHealth(unsigned int health) {
+    this->health = normalizeValue(health);
+}
