@@ -41,3 +41,10 @@ unsigned int Character::getTurnsCounter() const {
 bool Character::isAlive() const {
     return this->health > 0;
 }
+
+void Character::describe() const {
+    std::cout << "Name: " << this->name
+              << " Health: " << this->health
+              << " Base Attack: " << this->attack
+              << " Base Speed: " << this->speed << std::endl;
+}
