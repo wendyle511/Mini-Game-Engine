@@ -28,3 +28,11 @@ void Player::describe() const {
               << " Real Speed: " << calculateSpeed() << '\n';
     std::cout << std::string(20, '*') << std::endl;
 }
+
+void Player::takeDamage(unsigned int damage) {
+    if (damage >= getHealth()) {
+        setHealth(0);
+    } else {
+        setHealth(getHealth() - damage);
+    }
+}
