@@ -82,8 +82,24 @@ void GameEngine::deleteNode(Node* node) {
     this->size--;
 }
 
-Node* GameEngine::popFront(){
-    // TODO: Implement it
+Node* GameEngine::popFront() {
+    if (this->head == nullptr) {
+        return nullptr;
+    }
+
+    Node* front = this->head;
+    this->head = front->next;
+
+    if (this->head != nullptr) {
+        this->head->prev = nullptr;
+    } else {
+        this->tail = nullptr;
+    }
+
+    front->next = nullptr;
+    front->prev = nullptr;
+    this->size--;
+    return front;
 }
 
 // The following functions are already implemented for you. Please do not modify.
