@@ -18,9 +18,36 @@ GameEngine::~GameEngine() {
     this->size = 0;
 }
 
-void GameEngine::inqueue(Character* character, int pos = 100){
-    // TODO: Implement it
+void GameEngine::inqueue(Character* character, int pos) {
+    Node* newNode = new Node(character, pos);
+    if (this->head == nullptr) {
+        this->head = this->tail = newNode;
+        this->size++;
+        return;
+    }
+
+    Node* current = this->head;
+    while (current != nullptr && current->pos <= pos) {
+        current = current->next;
+    }
+
+    if (current == nullptr) {
+        newNode->prev = this->tail;
+        this->tail->next = newNode;
+        this->tail = newNode;
+    } else if (current == this->head) {
+        newNode->next = this->head;
+        this->head->prev = newNode;
+        this->head = newNode;
+    } else {
+        newNode->next = current;
+        newNode->prev = current->prev;
+        current->prev->next = newNode;
+        current->prev = newNode;
+    }
+    this->size++;
 }
+
 Node* GameEngine::findTarget(Team team){
     // TODO: Implement it
 }
