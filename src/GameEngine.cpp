@@ -59,8 +59,27 @@ Node* GameEngine::findTarget(Team team) {
     return nullptr;
 }
 
-void GameEngine::deleteNode(Node* node){
-    // TODO: Implement it
+void GameEngine::deleteNode(Node* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    if (node->prev != nullptr) {
+        node->prev->next = node->next;
+    } else {
+        this->head = node->next;
+    }
+
+    if (node->next != nullptr) {
+        node->next->prev = node->prev;
+    } else {
+        this->tail = node->prev;
+    }
+
+    delete node->character;
+    node->character = nullptr;
+    delete node;
+    this->size--;
 }
 
 Node* GameEngine::popFront(){
