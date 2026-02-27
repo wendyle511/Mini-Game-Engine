@@ -48,9 +48,17 @@ void GameEngine::inqueue(Character* character, int pos) {
     this->size++;
 }
 
-Node* GameEngine::findTarget(Team team){
-    // TODO: Implement it
+Node* GameEngine::findTarget(Team team) {
+    Node* current = this->head;
+    while (current != nullptr) {
+        if (current->character != nullptr && current->character->getTeam() != team) {
+            return current;
+        }
+        current = current->next;
+    }
+    return nullptr;
 }
+
 void GameEngine::deleteNode(Node* node){
     // TODO: Implement it
 }
