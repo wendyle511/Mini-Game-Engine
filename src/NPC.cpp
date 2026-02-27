@@ -47,3 +47,13 @@ void NPC::takeDamage(unsigned int damage) {
         setHealth(getHealth() - damage);
     }
 }
+
+unsigned int NPC::calculateDamage() const {
+    if (this->inRage) {
+        if (getAttack() > std::numeric_limits<unsigned int>::max() / 2U) {
+            return std::numeric_limits<unsigned int>::max();
+        }
+        return getAttack() * 2U;
+    }
+    return getAttack();
+}
