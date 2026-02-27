@@ -3,12 +3,21 @@
 #include "NPC.hpp"
 
 
-GameEngine::GameEngine(){
-    // TODO: Implement it
+GameEngine::GameEngine() : head(nullptr), tail(nullptr), size(0) {}
+
+GameEngine::~GameEngine() {
+    Node* current = this->head;
+    while (current != nullptr) {
+        Node* nextNode = current->next;
+        delete current->character;
+        delete current;
+        current = nextNode;
+    }
+    this->head = nullptr;
+    this->tail = nullptr;
+    this->size = 0;
 }
-GameEngine::~GameEngine(){
-    // TODO: Implement it
-}
+
 void GameEngine::inqueue(Character* character, int pos = 100){
     // TODO: Implement it
 }
