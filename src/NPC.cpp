@@ -26,3 +26,24 @@ void NPC::describe() const {
               << " Real Speed: " << calculateSpeed() << '\n';
     std::cout << std::string(20, '*') << std::endl;
 }
+
+bool NPC::isInRage() const {
+    return this->inRage;
+}
+
+Team NPC::getTeam() const {
+    return this->team;
+}
+
+void NPC::takeDamage(unsigned int damage) {
+    if (damage >= getHealth()) {
+        if (!this->inRage) {
+            setHealth(this->originalHealth);
+            this->inRage = true;
+        } else {
+            setHealth(0);
+        }
+    } else {
+        setHealth(getHealth() - damage);
+    }
+}
