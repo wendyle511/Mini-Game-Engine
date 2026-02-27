@@ -57,3 +57,13 @@ unsigned int NPC::calculateDamage() const {
     }
     return getAttack();
 }
+
+unsigned int NPC::calculateSpeed() const {
+    if (this->inRage) {
+        if (getSpeed() > std::numeric_limits<unsigned int>::max() / 2U) {
+            return std::numeric_limits<unsigned int>::max();
+        }
+        return getSpeed() * 2U;
+    }
+    return getSpeed();
+}
